@@ -92,16 +92,18 @@ export default function App() {
           </button>
         </aside>
         {drawer && (
-          <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setDrawer(false)}>
-            <aside className="h-dvh w-64 max-w-[82vw] overflow-y-auto border-r p-4" style={{ background: 'var(--card)', borderColor: 'var(--border)' }} onClick={(e) => { e.stopPropagation(); if ((e.target as Element).closest('a')) setDrawer(false); }} role="dialog" aria-label="Navigation">
+          <div className="fixed inset-0 z-[60] overflow-y-auto bg-black/65 lg:hidden" onClick={() => setDrawer(false)}>
+            <aside className="min-h-dvh w-72 max-w-[86vw] overflow-y-auto border-r p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] shadow-2xl" style={{ background: 'var(--card)', borderColor: 'var(--border)', touchAction: 'pan-y' }} onClick={(e) => { e.stopPropagation(); if ((e.target as Element).closest('a')) setDrawer(false); }} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation">
               <button className="btn-ghost float-right" onClick={() => setDrawer(false)} aria-label="Close menu" autoFocus><X size={16} /></button>
               {sidebar(false)}
             </aside>
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <header className="relative z-20 flex flex-wrap items-center gap-2 border-b p-3" style={{ borderColor: 'var(--border)' }}>
-            <button className="btn-ghost lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu"><Menu size={18} /></button>
+          <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b p-3 pt-[calc(.75rem+env(safe-area-inset-top))]" style={{ borderColor: 'var(--border)', background: 'var(--background)' }}>
+            <button type="button" className="btn-ghost lg:hidden shrink-0" onClick={() => setDrawer(true)} aria-label="Open navigation menu" aria-expanded={drawer} aria-controls="mobile-navigation">
+              <Menu size={19} /><span className="text-sm">Menu</span>
+            </button>
             <form role="search" className="relative order-last w-full min-w-0 sm:order-none sm:w-auto sm:max-w-sm sm:flex-1" onSubmit={(e) => { e.preventDefault(); navigate(`/foods?q=${encodeURIComponent(query)}`); setQuery(''); }}>
               <Search size={15} className="muted absolute left-3 top-1/2 -translate-y-1/2" />
               <input className="input !pl-9" type="search" aria-label="Search foods" placeholder="Search foods…" value={query} onChange={(e) => setQuery(e.target.value)} />
