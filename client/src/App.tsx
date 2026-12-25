@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { Activity, Apple, Bell, Bot, Calculator, ChevronLeft, ChevronRight, Database, Home, Info, KeyRound, LineChart, Menu, Moon, Palette, Search, Sun, User, Utensils, X } from 'lucide-react';
+import { Apple, Bell, Bot, Calculator, ChevronLeft, ChevronRight, Database, Home, Info, KeyRound, LineChart, Menu, Moon, Palette, Search, Sun, User, Utensils, X } from 'lucide-react';
 import { useTheme } from './context/ThemeContext';
 import { useApp } from './context/AppContext';
 import { useAi } from './context/AiContext';
@@ -60,7 +60,14 @@ export default function App() {
   const sidebar = (mini: boolean) => (
     <>
       <Link to="/" className="mb-5 flex flex-col items-center text-center" aria-label="NUTRIX AI home">
-        <Activity size={mini ? 28 : 42} style={{ color: 'var(--accent)' }} />
+        <img
+          src="/icons/nutrix-logo.png"
+          alt="NUTRIX AI"
+          className={mini ? "h-10 w-10 rounded-xl object-cover" : "h-16 w-16 rounded-2xl object-cover"}
+          width={mini ? 40 : 64}
+          height={mini ? 40 : 64}
+          fetchPriority="high"
+        />
         {!mini && <><span className="text-lg font-extrabold">NUTRIX <span style={{ color: 'var(--accent)' }}>AI</span></span><span className="muted text-[11px]">Train Smart. Eat Better.</span></>}
       </Link>
       <nav className="space-y-1" aria-label="Main">
